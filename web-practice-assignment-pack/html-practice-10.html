@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HTML Practice Tasks | 1–10</title>
+  </head>
+  <body>
+    <header>
+      <h1>HTML Practice Tasks</h1>
+      <p>Ten semantic HTML exercises from the assignment sheet</p>
+      <nav aria-label="Task navigation">
+        <a href="#task1">1 Identity</a> | <a href="#task2">2 Fest form</a> |
+        <a href="#task3">3 Menu</a> | <a href="#task4">4 Travel</a> |
+        <a href="#task5">5 Courses</a> | <a href="#task6">6 Movies</a> |
+        <a href="#task7">7 Complaint</a> | <a href="#task8">8 Appointment</a> |
+        <a href="#task9">9 Careers</a> | <a href="#task10">10 Exam</a>
+      </nav>
+      <hr />
+    </header>
+    <main>
+      <section id="task1">
+        <h2>1. Personal Digital Identity Card</h2>
+        <figure>
+          <img
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=240&q=80"
+            width="150"
+            alt="Portrait of profile owner"
+          />
+          <figcaption>Profile portrait</figcaption>
+        </figure>
+        <h3>Alex Morgan</h3>
+        <p>Student · Front-end design enthusiast</p>
+        <p>
+          I enjoy building useful, accessible websites and learning new
+          technologies.
+        </p>
+        <address>
+          Email: <a href="mailto:alex@example.com">alex@example.com</a
+          ><br />Phone: <a href="tel:+911234567890">+91 12345 67890</a
+          ><br />City: Pune, India
+        </address>
+        <p>
+          <a href="https://www.linkedin.com/">LinkedIn</a> ·
+          <a href="https://github.com/">GitHub</a>
+        </p>
+      </section>
+      <hr />
+      <section id="task2">
+        <h2>2. College Fest Registration Page</h2>
+        <form>
+          <fieldset>
+            <legend>Participant details</legend>
+            <label for="fest-name">Full name</label>
+            <input id="fest-name" name="name" required /><br /><label
+              for="fest-email"
+              >Email</label
+            >
+            <input
+              id="fest-email"
+              name="email"
+              type="email"
+              required
+            /><br /><label for="fest-phone">Phone</label>
+            <input id="fest-phone" name="phone" type="tel" /><br /><span
+              >Gender:</span
+            >
+            <label
+              ><input type="radio" name="gender" value="female" /> Female</label
+            >
+            <label
+              ><input type="radio" name="gender" value="male" /> Male</label
+            >
+            <label
+              ><input type="radio" name="gender" value="other" /> Prefer not to
+              say</label
+            ><br /><label for="course">Course</label>
+            <select id="course" name="course">
+              <option>Computer Science</option>
+              <option>Commerce</option>
+              <option>Arts</option></select
+            ><br /><label for="event">Choose event</label>
+            <select id="event" name="event">
+              <option>Hackathon</option>
+              <option>Music night</option>
+              <option>Design sprint</option></select
+            ><br /><label for="fest-date">Date</label>
+            <input id="fest-date" name="date" type="date" /><br /><button
+              type="submit"
+            >
+              Register
+            </button>
+          </fieldset>
+        </form>
+      </section>
+      <hr />
+      <section id="task3">
+        <h2>3. Restaurant Digital Menu</h2>
+        <h3>Starters</h3>
+        <ul>
+          <li>
+            <strong>Garden bruschetta</strong> — ₹220. Toasted sourdough,
+            tomato, basil.
+          </li>
+          <li>
+            <strong>Crispy potato bites</strong> — ₹180. Herb salt and house
+            dip.
+          </li>
+        </ul>
+        <h3>Main course</h3>
+        <ol>
+          <li>
+            <strong>Sunday tomato pasta</strong> — ₹420. Slow cooked tomato and
+            basil.
+          </li>
+          <li>
+            <strong>Harvest grain bowl</strong> — ₹360. Seasonal greens and
+            lemon dressing.
+          </li>
+        </ol>
+        <h3>Dessert</h3>
+        <ul>
+          <li>
+            <strong>Chocolate mousse</strong> — ₹190. Dark chocolate and whipped
+            cream.
+          </li>
+        </ul>
+      </section>
+      <hr />
+      <section id="task4">
+        <h2>4. Travel Explorer Webpage</h2>
+        <article>
+          <h3>Jaipur, India</h3>
+          <img
+            src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=500&q=80"
+            width="260"
+            alt="Hawa Mahal in Jaipur"
+          />
+          <p>Explore pink sandstone palaces and lively markets.</p>
+          <p>Attractions: Hawa Mahal, Amber Fort, City Palace.</p>
+          <a href="https://en.wikipedia.org/wiki/Jaipur">Destination guide</a>
+        </article>
+        <article>
+          <h3>Kyoto, Japan</h3>
+          <img
+            src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=500&q=80"
+            width="260"
+            alt="Traditional Kyoto street"
+          />
+          <p>Temple gardens, old lanes, and seasonal cuisine.</p>
+          <p>Attractions: Fushimi Inari, Kinkaku-ji, Arashiyama.</p>
+          <a href="https://en.wikipedia.org/wiki/Kyoto">Destination guide</a>
+        </article>
+        <article>
+          <h3>Rome, Italy</h3>
+          <img
+            src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=500&q=80"
+            width="260"
+            alt="Colosseum in Rome"
+          />
+          <p>Ancient landmarks meet neighbourhood trattorias.</p>
+          <p>Attractions: Colosseum, Pantheon, Trevi Fountain.</p>
+          <a href="https://en.wikipedia.org/wiki/Rome">Destination guide</a>
+        </article>
+        <article>
+          <h3>Banff, Canada</h3>
+          <img
+            src="https://images.unsplash.com/photo-1503614472-8c93d56cd6b0?auto=format&fit=crop&w=500&q=80"
+            width="260"
+            alt="Mountain lake in Banff"
+          />
+          <p>Alpine lakes, forest trails, and mountain air.</p>
+          <p>Attractions: Lake Louise, Moraine Lake, Banff Gondola.</p>
+          <a href="https://en.wikipedia.org/wiki/Banff_National_Park"
+            >Destination guide</a
+          >
+        </article>
+        <article>
+          <h3>Ubud, Bali</h3>
+          <img
+            src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=500&q=80"
+            width="260"
+            alt="Bali temple and tropical greenery"
+          />
+          <p>Rice terraces, art, and a slower island rhythm.</p>
+          <p>Attractions: Tegalalang, Ubud Palace, Sacred Monkey Forest.</p>
+          <a href="https://en.wikipedia.org/wiki/Ubud">Destination guide</a>
+        </article>
+      </section>
+      <hr />
+      <section id="task5">
+        <h2>5. Online Course Information Portal</h2>
+        <table border="1">
+          <caption>
+            Available courses
+          </caption>
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Duration</th>
+              <th>Fees</th>
+              <th>Eligibility</th>
+              <th>Instructor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>HTML &amp; CSS Foundations</td>
+              <td>6 weeks</td>
+              <td>₹4,999</td>
+              <td>Beginner</td>
+              <td>Riya Shah</td>
+            </tr>
+            <tr>
+              <td>JavaScript Essentials</td>
+              <td>8 weeks</td>
+              <td>₹6,499</td>
+              <td>Basic HTML</td>
+              <td>Dev Mehta</td>
+            </tr>
+            <tr>
+              <td>Responsive Web Design</td>
+              <td>5 weeks</td>
+              <td>₹3,999</td>
+              <td>HTML &amp; CSS</td>
+              <td>Sam Lee</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>HTML &amp; CSS Foundations syllabus</h3>
+        <ol>
+          <li>Document structure and semantic tags</li>
+          <li>Text, links, lists, images, tables and forms</li>
+          <li>Accessibility and project practice</li>
+        </ol>
+      </section>
+      <hr />
+      <section id="task6">
+        <h2>6. Movie Review &amp; Rating Portal</h2>
+        <article>
+          <h3>Interstellar</h3>
+          <img
+            src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=400&q=80"
+            width="180"
+            alt="Earth viewed from space, movie artwork"
+          />
+          <p>Release date: 7 November 2014 · Rating: 8.7/10</p>
+          <p>Cast: Matthew McConaughey, Anne Hathaway, Jessica Chastain</p>
+          <p>
+            A team of explorers travels beyond this galaxy to discover whether
+            mankind has a future among the stars.
+          </p>
+          <a
+            href="https://www.youtube.com/results?search_query=interstellar+trailer"
+            >Watch trailer</a
+          >
+        </article>
+        <article>
+          <h3>Finding Nemo</h3>
+          <img
+            src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=400&q=80"
+            width="180"
+            alt="Colorful ocean life, movie artwork"
+          />
+          <p>Release date: 30 May 2003 · Rating: 8.2/10</p>
+          <p>Cast: Albert Brooks, Ellen DeGeneres, Alexander Gould</p>
+          <p>
+            A cautious clownfish crosses the ocean to find his adventurous son.
+          </p>
+          <a
+            href="https://www.youtube.com/results?search_query=finding+nemo+trailer"
+            >Watch trailer</a
+          >
+        </article>
+      </section>
+      <hr />
+      <section id="task7">
+        <h2>7. Online Complaint Registration Form</h2>
+        <form>
+          <fieldset>
+            <legend>Tell us what happened</legend>
+            <label for="complaint-category">Category</label>
+            <select id="complaint-category">
+              <option>Product</option>
+              <option>Service</option>
+              <option>Billing</option>
+              <option>Other</option></select
+            ><br /><label for="priority">Priority</label>
+            <select id="priority">
+              <option>Normal</option>
+              <option>High</option>
+              <option>Urgent</option></select
+            ><br /><label for="description">Description</label><br /><textarea
+              id="description"
+              rows="5"
+              cols="50"
+              required
+            ></textarea
+            ><br /><label for="attachment">Attachment</label>
+            <input
+              id="attachment"
+              type="file"
+              accept="image/*,.pdf"
+            /><br /><label for="contact-email">Email</label>
+            <input id="contact-email" type="email" required /><br /><label
+              for="contact-phone"
+              >Phone</label
+            >
+            <input id="contact-phone" type="tel" /><br /><label for="resolution"
+              >Preferred resolution date</label
+            >
+            <input id="resolution" type="date" /><br /><button type="submit">
+              Submit complaint
+            </button>
+          </fieldset>
+        </form>
+      </section>
+      <hr />
+      <section id="task8">
+        <h2>8. Hospital Appointment Booking Page</h2>
+        <form>
+          <fieldset>
+            <legend>Patient and appointment details</legend>
+            <label for="patient">Patient name</label>
+            <input id="patient" required /><br /><label for="patient-age"
+              >Age</label
+            >
+            <input
+              id="patient-age"
+              type="number"
+              min="0"
+              max="120"
+            /><br /><label for="department">Department</label>
+            <select id="department">
+              <option>General Medicine</option>
+              <option>Cardiology</option>
+              <option>Dermatology</option>
+              <option>Pediatrics</option></select
+            ><br /><label for="doctor">Doctor</label>
+            <select id="doctor">
+              <option>Dr. A. Rao</option>
+              <option>Dr. M. Iyer</option>
+              <option>Dr. S. Khan</option></select
+            ><br /><label for="appointment-date">Appointment date</label>
+            <input id="appointment-date" type="date" /><br /><label
+              for="symptoms"
+              >Symptoms</label
+            ><br /><textarea id="symptoms" rows="3"></textarea><br /><label
+              for="history"
+              >Medical history</label
+            ><br /><textarea id="history" rows="3"></textarea><br /><button
+              type="submit"
+            >
+              Request appointment
+            </button>
+          </fieldset>
+        </form>
+      </section>
+      <hr />
+      <section id="task9">
+        <h2>9. Job Application &amp; Career Portal</h2>
+        <article>
+          <h3>Junior Web Developer</h3>
+          <p>
+            <strong>Company:</strong> Bright Pixel Studio ·
+            <strong>Location:</strong> Pune · <strong>Type:</strong> Full-time
+          </p>
+          <p>
+            Help build accessible, responsive websites with a supportive design
+            and engineering team.
+          </p>
+          <h4>Requirements</h4>
+          <ul>
+            <li>Basic HTML, CSS, and JavaScript</li>
+            <li>Portfolio or class projects</li>
+            <li>Good communication and willingness to learn</li>
+          </ul>
+        </article>
+        <form>
+          <fieldset>
+            <legend>Apply for this role</legend>
+            <label for="applicant">Full name</label>
+            <input id="applicant" required /><br /><label for="applicant-email"
+              >Email</label
+            >
+            <input id="applicant-email" type="email" required /><br /><label
+              for="resume"
+              >Resume (PDF)</label
+            >
+            <input id="resume" type="file" accept=".pdf" required /><br /><label
+              for="cover"
+              >Cover note</label
+            ><br /><textarea id="cover" rows="4"></textarea><br /><button
+              type="submit"
+            >
+              Send application
+            </button>
+          </fieldset>
+        </form>
+      </section>
+      <hr />
+      <section id="task10">
+        <h2>10. Online Examination Portal</h2>
+        <form>
+          <fieldset>
+            <legend>Student details</legend>
+            <label for="student-name">Name</label>
+            <input id="student-name" required /><br /><label for="student-id"
+              >Student ID</label
+            >
+            <input id="student-id" required /><br /><label for="exam"
+              >Examination</label
+            >
+            <select id="exam">
+              <option>HTML Fundamentals</option>
+              <option>Web Design Basics</option>
+            </select>
+          </fieldset>
+          <h3>Instructions</h3>
+          <ol>
+            <li>Answer all questions.</li>
+            <li>Select one answer for each multiple-choice question.</li>
+            <li>Review your work before submitting.</li>
+          </ol>
+          <fieldset>
+            <legend>Questions</legend>
+            <p>1. Which element creates a hyperlink?</p>
+            <label><input type="radio" name="q1" value="a" /> &lt;a&gt;</label>
+            <label><input type="radio" name="q1" value="p" /> &lt;p&gt;</label>
+            <p>2. Select semantic HTML elements:</p>
+            <label
+              ><input type="checkbox" name="q2" value="header" />
+              &lt;header&gt;</label
+            >
+            <label
+              ><input type="checkbox" name="q2" value="article" />
+              &lt;article&gt;</label
+            >
+            <label
+              ><input type="checkbox" name="q2" value="div" />
+              &lt;div&gt;</label
+            >
+          </fieldset>
+          <button type="submit">Submit examination</button>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <hr />
+      <p>HTML Practice Pack · 10 tasks</p>
+    </footer>
+  </body>
+</html>

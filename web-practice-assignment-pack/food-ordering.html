@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Little Olive | Food Ordering</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #20251f;
+        --olive: #526b3c;
+        --cream: #f8f6f0;
+        --orange: #ed7548;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        color: var(--ink);
+        background: #fff;
+      }
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: "Playfair Display", serif;
+      }
+      .navbar {
+        background: #fff;
+      }
+      .brand-mark {
+        color: var(--olive);
+        font-size: 1.35rem;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+      .brand-mark span {
+        color: var(--orange);
+      }
+      .hero {
+        background: var(--cream);
+        overflow: hidden;
+      }
+      .hero-copy {
+        padding: 5rem 0;
+      }
+      .hero h1 {
+        font-size: clamp(2.8rem, 5vw, 4.7rem);
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+      }
+      .hero h1 em {
+        color: var(--olive);
+        font-style: normal;
+      }
+      .hero-img {
+        min-height: 420px;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(248, 246, 240, 0.15),
+            rgba(248, 246, 240, 0)
+          ),
+          url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85")
+            center/cover;
+        border-radius: 48% 0 0 48%;
+      }
+      .eyebrow {
+        font-size: 0.75rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--olive);
+        font-weight: 800;
+      }
+      .section-title {
+        letter-spacing: -0.03em;
+      }
+      .category-pill {
+        border: 1px solid #e6e4dd;
+        border-radius: 999px;
+        padding: 0.65rem 1.15rem;
+        color: #51564f;
+        background: white;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .category-pill.active,
+      .category-pill:hover {
+        background: var(--olive);
+        border-color: var(--olive);
+        color: white;
+      }
+      .food-card {
+        border: 1px solid #eeede8;
+        border-radius: 18px;
+        overflow: hidden;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        height: 100%;
+      }
+      .food-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 35px #1f291511;
+      }
+      .food-card img {
+        height: 205px;
+        object-fit: cover;
+      }
+      .food-card .card-body {
+        padding: 1.2rem;
+      }
+      .price {
+        font-weight: 800;
+        color: var(--olive);
+      }
+      .tag {
+        background: #edf2e8;
+        color: #526b3c;
+      }
+      .cart-button {
+        background: var(--olive);
+        color: #fff;
+        border: 0;
+        border-radius: 999px;
+        padding: 0.6rem 1rem;
+      }
+      .cart-button:hover {
+        background: #3d512c;
+        color: #fff;
+      }
+      .feature-band {
+        background: #263126;
+        color: white;
+        border-radius: 22px;
+      }
+      .footer {
+        background: var(--cream);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg sticky-top border-bottom">
+      <div class="container py-2">
+        <a class="navbar-brand brand-mark" href="#top"
+          >little<span>olive</span>.</a
+        ><button
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#nav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+            <li class="nav-item">
+              <a class="nav-link" href="#menu">Our menu</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#story">Our story</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+          <button
+            class="btn btn-dark rounded-pill ms-lg-4 mt-3 mt-lg-0"
+            onclick="showCart()"
+          >
+            Your bag
+            <span id="cart-count" class="badge text-bg-light ms-1">0</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <header id="top" class="hero">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 hero-copy">
+            <div class="eyebrow mb-3">Fresh ingredients · happy days</div>
+            <h1>Good food.<br /><em>Good mood.</em></h1>
+            <p class="lead text-secondary mt-4 mb-4">
+              Seasonal bowls, handmade pasta, and little plates made with a lot
+              of love.
+            </p>
+            <a href="#menu" class="btn btn-dark btn-lg rounded-pill px-4"
+              >Explore the menu <span aria-hidden="true">→</span></a
+            >
+            <p class="small text-secondary mt-3 mb-0">
+              Free delivery on orders over ₹799
+            </p>
+          </div>
+          <div class="col-lg-6">
+            <div
+              class="hero-img"
+              role="img"
+              aria-label="A colorful fresh salad bowl"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="menu" class="container py-5 py-lg-6">
+        <div class="text-center mb-4">
+          <div class="eyebrow mb-2">Made fresh, just for you</div>
+          <h2 class="section-title display-5">Find your new favourite</h2>
+          <p class="text-secondary">A few good things from our kitchen.</p>
+        </div>
+        <div class="d-flex justify-content-center flex-wrap gap-2 mb-4">
+          <button class="category-pill active" data-filter="all">
+            Everything</button
+          ><button class="category-pill" data-filter="bowls">Fresh bowls</button
+          ><button class="category-pill" data-filter="mains">Mains</button
+          ><button class="category-pill" data-filter="sides">
+            Little plates</button
+          ><button class="category-pill" data-filter="drinks">Drinks</button>
+        </div>
+        <div class="row g-4" id="menu-items">
+          <div class="col-sm-6 col-lg-3 menu-item" data-category="bowls">
+            <article class="card food-card">
+              <img
+                src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=750&q=80"
+                class="card-img-top"
+                alt="Fresh green harvest salad"
+              />
+              <div class="card-body">
+                <span class="badge tag rounded-pill mb-2">Bestseller</span>
+                <h3 class="h5 mb-1">Green goddess bowl</h3>
+                <p class="small text-secondary mb-3">
+                  Avocado, greens, herby tahini, toasted seeds.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="price">₹349</span
+                  ><button
+                    class="cart-button"
+                    onclick="addToBag('Green goddess bowl', 349)"
+                  >
+                    ＋ Add
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-3 menu-item" data-category="mains">
+            <article class="card food-card">
+              <img
+                src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=750&q=80"
+                class="card-img-top"
+                alt="Pasta with tomato sauce and basil"
+              />
+              <div class="card-body">
+                <span class="badge text-bg-light rounded-pill mb-2"
+                  >House made</span
+                >
+                <h3 class="h5 mb-1">Sunday tomato pasta</h3>
+                <p class="small text-secondary mb-3">
+                  Slow-cooked tomatoes, parmesan, fresh basil.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="price">₹429</span
+                  ><button
+                    class="cart-button"
+                    onclick="addToBag('Sunday tomato pasta', 429)"
+                  >
+                    ＋ Add
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-3 menu-item" data-category="sides">
+            <article class="card food-card">
+              <img
+                src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=750&q=80"
+                class="card-img-top"
+                alt="Colorful roasted vegetable plate"
+              />
+              <div class="card-body">
+                <span class="badge tag rounded-pill mb-2">Plant based</span>
+                <h3 class="h5 mb-1">Roasted market veg</h3>
+                <p class="small text-secondary mb-3">
+                  Today's vegetables, lemon labneh, crunchy crumbs.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="price">₹279</span
+                  ><button
+                    class="cart-button"
+                    onclick="addToBag('Roasted market veg', 279)"
+                  >
+                    ＋ Add
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-3 menu-item" data-category="drinks">
+            <article class="card food-card">
+              <img
+                src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd7?auto=format&fit=crop&w=750&q=80"
+                class="card-img-top"
+                alt="Refreshing citrus drink"
+              />
+              <div class="card-body">
+                <span class="badge text-bg-light rounded-pill mb-2"
+                  >No added sugar</span
+                >
+                <h3 class="h5 mb-1">Citrus cooler</h3>
+                <p class="small text-secondary mb-3">
+                  Fresh orange, lime, mint, sparkling water.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="price">₹149</span
+                  ><button
+                    class="cart-button"
+                    onclick="addToBag('Citrus cooler', 149)"
+                  >
+                    ＋ Add
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="story" class="container pb-5">
+        <div class="feature-band p-4 p-lg-5 row align-items-center g-4">
+          <div class="col-lg-8">
+            <div class="eyebrow text-warning">A little about us</div>
+            <h2 class="serif display-6 mt-2">
+              Real ingredients. No shortcuts.
+            </h2>
+            <p class="mb-0 text-white-50">
+              We cook with the seasons, work with local growers, and make the
+              kind of food that brings everyone to the table.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="#contact" class="btn btn-outline-light rounded-pill px-4"
+              >Come say hello</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="contact" class="footer py-4">
+      <div
+        class="container d-flex flex-column flex-md-row justify-content-between gap-2"
+      >
+        <span class="brand-mark">little<span>olive</span>.</span
+        ><span class="text-secondary small"
+          >Open daily, 11:00 am – 10:00 pm · hello@littleolive.example</span
+        ><span class="text-secondary small">© 2025 Little Olive Kitchen</span>
+      </div>
+    </footer>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="bagToast" class="toast" role="status">
+        <div class="toast-header">
+          <strong class="me-auto">Added to your bag</strong
+          ><button class="btn-close" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body" id="toastText"></div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      let count = 0,
+        total = 0;
+      function addToBag(name, price) {
+        count++;
+        total += price;
+        document.getElementById("cart-count").textContent = count;
+        document.getElementById("toastText").textContent =
+          `${name} · ₹${price}. Bag total: ₹${total}.`;
+        bootstrap.Toast.getOrCreateInstance(
+          document.getElementById("bagToast"),
+        ).show();
+      }
+      function showCart() {
+        alert(
+          count
+            ? `Your bag has ${count} item(s), total ₹${total}.`
+            : "Your bag is empty. Add something delicious!",
+        );
+      }
+      document.querySelectorAll(".category-pill").forEach((button) =>
+        button.addEventListener("click", () => {
+          document
+            .querySelector(".category-pill.active")
+            .classList.remove("active");
+          button.classList.add("active");
+          document
+            .querySelectorAll(".menu-item")
+            .forEach((item) =>
+              item.classList.toggle(
+                "d-none",
+                button.dataset.filter !== "all" &&
+                  item.dataset.category !== button.dataset.filter,
+              ),
+            );
+        }),
+      );
+    </script>
+  </body>
+</html>

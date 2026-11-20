@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Elsewhere | Find your next escape</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --night: #172328;
+        --teal: #326b68;
+        --sand: #f4f1e9;
+        --gold: #e8b96c;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        color: var(--night);
+      }
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: "Playfair Display", serif;
+      }
+      .navbar {
+        background: #fff;
+      }
+      .logo {
+        font-weight: 800;
+        letter-spacing: 0.06em;
+      }
+      .logo span {
+        color: var(--teal);
+      }
+      .hero .carousel-item {
+        height: min(72vh, 650px);
+        min-height: 470px;
+        background-position: center;
+        background-size: cover;
+      }
+      .hero .carousel-item:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(15, 28, 30, 0.72),
+          rgba(15, 28, 30, 0.1)
+        );
+      }
+      .hero-caption {
+        position: absolute;
+        top: 50%;
+        left: max(calc((100vw - 1140px) / 2), 8%);
+        transform: translateY(-50%);
+        z-index: 2;
+        max-width: 590px;
+        color: white;
+      }
+      .hero-caption h1 {
+        font-size: clamp(3rem, 6vw, 5.6rem);
+        line-height: 1.02;
+      }
+      .hero-caption p {
+        max-width: 460px;
+      }
+      .eyebrow {
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: var(--gold);
+      }
+      .booking-wrap {
+        margin-top: -54px;
+        position: relative;
+        z-index: 3;
+      }
+      .booking-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 15px 45px #15272b24;
+      }
+      .booking-card label {
+        font-size: 0.75rem;
+        color: #6e7778;
+        font-weight: 700;
+      }
+      .booking-card .form-control,
+      .booking-card .form-select {
+        border: 0;
+        background: #f6f7f5;
+        padding: 0.75rem;
+      }
+      .search-btn {
+        background: var(--teal);
+        color: white;
+      }
+      .search-btn:hover {
+        background: #244e4c;
+        color: white;
+      }
+      .destination-card {
+        border: 0;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px #18262612;
+        height: 100%;
+        transition: 0.2s;
+      }
+      .destination-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 32px #18262620;
+      }
+      .destination-card img {
+        height: 220px;
+        object-fit: cover;
+      }
+      .destination-card .card-body {
+        padding: 1.25rem;
+      }
+      .rating {
+        color: #b57d2e;
+        font-size: 0.9rem;
+      }
+      .why {
+        background: var(--sand);
+      }
+      .step-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #e1ebe6;
+        color: var(--teal);
+        font-size: 1.3rem;
+      }
+      .footer {
+        background: var(--night);
+        color: #d7e0dd;
+      }
+      .footer a {
+        color: #d7e0dd;
+        text-decoration: none;
+      }
+      .form-note {
+        font-size: 0.85rem;
+        color: var(--teal);
+        min-height: 1.25rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg sticky-top border-bottom">
+      <div class="container py-2">
+        <a class="navbar-brand logo" href="#top">ELSE<span>WHERE</span></a
+        ><button
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#nav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="nav" class="collapse navbar-collapse">
+          <ul class="navbar-nav ms-auto gap-lg-3">
+            <li class="nav-item">
+              <a class="nav-link" href="#destinations">Destinations</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#why">Why Elsewhere</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#faq">FAQs</a></li>
+          </ul>
+          <a
+            class="btn btn-dark rounded-pill px-4 ms-lg-3 mt-3 mt-lg-0"
+            href="#booking"
+            >Plan a trip</a
+          >
+        </div>
+      </div>
+    </nav>
+    <header id="top" class="hero">
+      <div id="tripCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button
+            data-bs-target="#tripCarousel"
+            data-bs-slide-to="0"
+            class="active"
+            aria-label="Slide 1"
+          ></button
+          ><button
+            data-bs-target="#tripCarousel"
+            data-bs-slide-to="1"
+            aria-label="Slide 2"
+          ></button
+          ><button
+            data-bs-target="#tripCarousel"
+            data-bs-slide-to="2"
+            aria-label="Slide 3"
+          ></button>
+        </div>
+        <div class="carousel-inner">
+          <div
+            class="carousel-item active"
+            style="
+              background-image: url(&quot;https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85&quot;);
+            "
+          >
+            <div class="hero-caption">
+              <div class="eyebrow mb-3">Take the scenic route</div>
+              <h1>Somewhere<br />you've never been.</h1>
+              <p class="lead my-4">
+                Thoughtful trips, tucked-away stays, and room to breathe.
+              </p>
+              <a href="#booking" class="btn btn-light rounded-pill px-4 py-2"
+                >Find your escape →</a
+              >
+            </div>
+          </div>
+          <div
+            class="carousel-item"
+            style="
+              background-image: url(&quot;https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1800&q=85&quot;);
+            "
+          >
+            <div class="hero-caption">
+              <div class="eyebrow mb-3">Slow down in Cinque Terre</div>
+              <h1>Colour outside<br />the lines.</h1>
+              <p class="lead my-4">
+                Coastal paths, long lunches, and little villages by the sea.
+              </p>
+              <a
+                href="#destinations"
+                class="btn btn-light rounded-pill px-4 py-2"
+                >Explore destinations →</a
+              >
+            </div>
+          </div>
+          <div
+            class="carousel-item"
+            style="
+              background-image: url(&quot;https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85&quot;);
+            "
+          >
+            <div class="hero-caption">
+              <div class="eyebrow mb-3">Find your own pace</div>
+              <h1>Trade routine<br />for the mountains.</h1>
+              <p class="lead my-4">
+                Fresh air, quiet trails, and views that stay with you.
+              </p>
+              <a href="#booking" class="btn btn-light rounded-pill px-4 py-2"
+                >Start dreaming →</a
+              >
+            </div>
+          </div>
+        </div>
+        <button
+          class="carousel-control-prev"
+          data-bs-target="#tripCarousel"
+          data-bs-slide="prev"
+          aria-label="Previous"
+        >
+          <span class="carousel-control-prev-icon"></span></button
+        ><button
+          class="carousel-control-next"
+          data-bs-target="#tripCarousel"
+          data-bs-slide="next"
+          aria-label="Next"
+        >
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="booking" class="container booking-wrap mb-5">
+        <form
+          class="booking-card p-3 p-lg-4 row g-3 align-items-end"
+          id="bookingForm"
+        >
+          <div class="col-md-6 col-lg-3">
+            <label for="destination" class="form-label">Where to?</label
+            ><select class="form-select" id="destination" required>
+              <option value="" selected disabled>Choose a destination</option>
+              <option>Kyoto, Japan</option>
+              <option>Amalfi Coast, Italy</option>
+              <option>Banff, Canada</option>
+              <option>Ubud, Bali</option>
+              <option>Jaipur, India</option>
+            </select>
+          </div>
+          <div class="col-6 col-lg-2">
+            <label for="checkin" class="form-label">Check in</label
+            ><input class="form-control" id="checkin" type="date" required />
+          </div>
+          <div class="col-6 col-lg-2">
+            <label for="checkout" class="form-label">Check out</label
+            ><input class="form-control" id="checkout" type="date" required />
+          </div>
+          <div class="col-6 col-lg-2">
+            <label for="guests" class="form-label">Travellers</label
+            ><select class="form-select" id="guests">
+              <option>1 traveller</option>
+              <option selected>2 travellers</option>
+              <option>3 travellers</option>
+              <option>4+ travellers</option>
+            </select>
+          </div>
+          <div class="col-6 col-lg-3">
+            <button
+              class="btn search-btn w-100 rounded-pill py-2"
+              type="submit"
+            >
+              Search trips <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="col-12">
+            <div id="bookingMessage" class="form-note" aria-live="polite"></div>
+          </div>
+        </form>
+      </section>
+      <section id="destinations" class="container py-4 py-lg-5">
+        <div
+          class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4"
+        >
+          <div>
+            <div class="eyebrow text-success">A good place to begin</div>
+            <h2 class="display-5 serif mb-1">Places to fall for</h2>
+            <p class="text-secondary mb-0">
+              Hand-picked escapes for your next story.
+            </p>
+          </div>
+          <a class="link-dark mt-3 mt-md-0" href="#booking"
+            >See all destinations →</a
+          >
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <article class="card destination-card">
+              <img
+                src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80"
+                alt="Traditional street in Kyoto"
+              />
+              <div class="card-body">
+                <div class="d-flex justify-content-between">
+                  <span class="badge text-bg-light">Culture</span
+                  ><span class="rating">★ 4.9</span>
+                </div>
+                <h3 class="h4 mt-3 mb-1">Kyoto, Japan</h3>
+                <p class="text-secondary small">
+                  Temple mornings, tea houses, and lantern-lit lanes.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="small text-secondary"
+                    >From <strong class="text-dark">₹48,900</strong> /
+                    person</span
+                  ><a
+                    href="#booking"
+                    class="btn btn-outline-dark btn-sm rounded-pill"
+                    >Explore</a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="card destination-card">
+              <img
+                src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=80"
+                alt="Colourful coastal village in Italy"
+              />
+              <div class="card-body">
+                <div class="d-flex justify-content-between">
+                  <span class="badge text-bg-light">Coast</span
+                  ><span class="rating">★ 4.8</span>
+                </div>
+                <h3 class="h4 mt-3 mb-1">Amalfi Coast, Italy</h3>
+                <p class="text-secondary small">
+                  Sea-view paths, lemon groves, and slow lunches.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="small text-secondary"
+                    >From <strong class="text-dark">₹72,500</strong> /
+                    person</span
+                  ><a
+                    href="#booking"
+                    class="btn btn-outline-dark btn-sm rounded-pill"
+                    >Explore</a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="card destination-card">
+              <img
+                src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
+                alt="Turquoise lake and mountains in Banff"
+              />
+              <div class="card-body">
+                <div class="d-flex justify-content-between">
+                  <span class="badge text-bg-light">Outdoors</span
+                  ><span class="rating">★ 5.0</span>
+                </div>
+                <h3 class="h4 mt-3 mb-1">Banff, Canada</h3>
+                <p class="text-secondary small">
+                  Alpine lakes, big skies, and trails for every pace.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="small text-secondary"
+                    >From <strong class="text-dark">₹64,200</strong> /
+                    person</span
+                  ><a
+                    href="#booking"
+                    class="btn btn-outline-dark btn-sm rounded-pill"
+                    >Explore</a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="why" class="why py-5 mt-5">
+        <div class="container">
+          <div class="text-center mb-4">
+            <div class="eyebrow text-success">Travel, made more human</div>
+            <h2 class="display-5 serif">The good bits, taken care of</h2>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="d-flex gap-3">
+                <div class="step-icon">✦</div>
+                <div>
+                  <h3 class="h5">Local by nature</h3>
+                  <p class="text-secondary mb-0">
+                    Stay in places with a story and meet the people who make
+                    them special.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="d-flex gap-3">
+                <div class="step-icon">♡</div>
+                <div>
+                  <h3 class="h5">Thoughtfully planned</h3>
+                  <p class="text-secondary mb-0">
+                    Our travel specialists help build a trip that feels like
+                    yours.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="d-flex gap-3">
+                <div class="step-icon">☼</div>
+                <div>
+                  <h3 class="h5">Here when you need us</h3>
+                  <p class="text-secondary mb-0">
+                    A real person is ready to help before, during, and after
+                    your journey.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="faq" class="container py-5">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="eyebrow text-success">A few quick answers</div>
+            <h2 class="display-6 serif">Good to know</h2>
+            <p class="text-secondary">
+              Still have a question? Drop us a note at hello@elsewhere.example.
+            </p>
+          </div>
+          <div class="col-lg-8">
+            <div class="accordion" id="faqAccordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button
+                    class="accordion-button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faqOne"
+                  >
+                    Can I customise a trip?
+                  </button>
+                </h3>
+                <div
+                  id="faqOne"
+                  class="accordion-collapse collapse show"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div class="accordion-body text-secondary">
+                    Absolutely. Every trip can be adjusted around your dates,
+                    interests, pace, and budget. Tell us what you have in mind
+                    and we will shape it together.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faqTwo"
+                  >
+                    What is included in the starting price?
+                  </button>
+                </h3>
+                <div
+                  id="faqTwo"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div class="accordion-body text-secondary">
+                    Prices are starting estimates per person and typically
+                    include selected accommodation and the experiences listed in
+                    each itinerary. Your custom quote will clearly show every
+                    inclusion.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faqThree"
+                  >
+                    How do I book?
+                  </button>
+                </h3>
+                <div
+                  id="faqThree"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div class="accordion-body text-secondary">
+                    Send a trip search above and our travel team will get in
+                    touch to help you choose dates, personalise the details, and
+                    confirm your booking.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer py-4">
+      <div
+        class="container d-flex flex-column flex-md-row justify-content-between gap-2"
+      >
+        <span class="logo">ELSE<span>WHERE</span></span
+        ><span class="small">Made for the way you want to see the world.</span
+        ><span class="small">© 2025 Elsewhere Travel Co.</span>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById("checkin").min = today;
+      document.getElementById("checkin").addEventListener("change", (e) => {
+        document.getElementById("checkout").min = e.target.value;
+      });
+      document.getElementById("bookingForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const place = document.getElementById("destination").value;
+        document.getElementById("bookingMessage").textContent =
+          `Lovely choice! Your ${place} trip search is ready. Our travel team will help you plan the details.`;
+      });
+    </script>
+  </body>
+</html>
