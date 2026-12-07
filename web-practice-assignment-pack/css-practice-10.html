@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CSS Practice Tasks | 1–10</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f2f4f2;
+        color: #202824;
+        font:
+          16px "DM Sans",
+          sans-serif;
+      }
+      header {
+        background: #172d2c;
+        color: #fff;
+        padding: 48px max(calc((100vw - 1120px) / 2), 24px);
+      }
+      header h1,
+      .serif {
+        font-family: "Playfair Display", serif;
+      }
+      header h1 {
+        font-size: clamp(2.4rem, 5vw, 4rem);
+        margin: 0 0 8px;
+      }
+      header p {
+        color: #c0d2cb;
+      }
+      .task-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .task-nav a {
+        color: white;
+        text-decoration: none;
+        border: 1px solid #58706b;
+        border-radius: 30px;
+        padding: 7px 13px;
+        font-size: 13px;
+      }
+      .task-nav a:hover {
+        background: #d1a66e;
+        color: #172d2c;
+      }
+      .demo {
+        max-width: 1120px;
+        margin: 28px auto;
+        padding: 28px;
+        background: white;
+        border-radius: 18px;
+        box-shadow: 0 8px 24px #1626220a;
+      }
+      .demo h2 {
+        font:
+          600 1.8rem "Playfair Display",
+          serif;
+        margin: 0 0 6px;
+      }
+      .hint {
+        color: #69746e;
+        margin: 0 0 22px;
+      }
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-size: 0.7rem;
+        font-weight: 800;
+        color: #497269;
+      }
+      .profile {
+        max-width: 420px;
+        margin: auto;
+        padding: 30px;
+        text-align: center;
+        border-radius: 22px;
+        background: linear-gradient(145deg, #eff7f2, #fff);
+        box-shadow: 0 12px 32px #1c44301e;
+        transition: 0.25s;
+      }
+      .profile:hover {
+        transform: translateY(-6px) rotate(-0.5deg);
+        box-shadow: 0 18px 38px #1c443033;
+      }
+      .profile img {
+        width: 112px;
+        height: 112px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 5px solid white;
+      }
+      .social {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+      }
+      .social a {
+        color: #285a49;
+        text-decoration: none;
+        padding: 8px 12px;
+        border-radius: 20px;
+        background: #deeee4;
+      }
+      .restaurant {
+        padding: 0;
+        overflow: hidden;
+      }
+      .restaurant nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 28px;
+      }
+      .restaurant nav a {
+        color: inherit;
+        text-decoration: none;
+        margin-left: 14px;
+      }
+      .restaurant .hero {
+        padding: 62px 32px;
+        background:
+          linear-gradient(90deg, #142c26dd, #142c2633),
+          url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80")
+            center/cover;
+        color: white;
+      }
+      .restaurant .hero h3 {
+        font:
+          600 clamp(2rem, 4vw, 3.6rem) "Playfair Display",
+          serif;
+        margin: 5px 0;
+      }
+      .food-types {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        padding: 18px;
+        flex-wrap: wrap;
+      }
+      .food-types span {
+        padding: 10px 16px;
+        background: #f5f3ed;
+        border-radius: 30px;
+      }
+      .offer {
+        margin: 0 24px 24px;
+        padding: 18px;
+        background: #f5e5cb;
+        border-radius: 12px;
+        text-align: center;
+      }
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .plan {
+        border: 1px solid #e5e9e5;
+        border-radius: 17px;
+        padding: 24px;
+        transition: 0.2s;
+      }
+      .plan:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 30px #16362616;
+      }
+      .plan.featured {
+        background: #193f36;
+        color: white;
+        transform: scale(1.03);
+      }
+      .plan .price {
+        font-size: 2rem;
+        font-weight: 800;
+        margin: 10px 0;
+      }
+      .plan ul {
+        padding-left: 20px;
+        line-height: 1.9;
+      }
+      .pill {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        background: #f1e0c1;
+        color: #58401a;
+        font-size: 0.75rem;
+      }
+      .button {
+        display: inline-block;
+        text-decoration: none;
+        background: #28634f;
+        color: white;
+        padding: 10px 17px;
+        border-radius: 25px;
+      }
+      .featured .button {
+        background: #f2cd8b;
+        color: #27362f;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: 150px;
+        gap: 12px;
+      }
+      .photo {
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .photo:first-child {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s;
+      }
+      .photo:hover img {
+        transform: scale(1.1);
+      }
+      .photo:after {
+        content: attr(data-place);
+        position: absolute;
+        inset: auto 0 0;
+        padding: 28px 14px 12px;
+        color: white;
+        font-weight: 700;
+        background: linear-gradient(transparent, #0009);
+      }
+      .auth {
+        max-width: 840px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 12px 30px #25342a18;
+      }
+      .auth-side {
+        padding: 35px;
+        background: linear-gradient(145deg, #356558, #162e29);
+        color: white;
+        display: grid;
+        align-content: center;
+      }
+      .auth-form {
+        padding: 32px;
+      }
+      .auth input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #dce1dc;
+        border-radius: 9px;
+        margin: 5px 0 14px;
+        outline: none;
+      }
+      .auth input:focus {
+        border-color: #42836b;
+        box-shadow: 0 0 0 3px #42836b25;
+      }
+      .products {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .product {
+        border: 1px solid #e8eae8;
+        border-radius: 14px;
+        padding: 14px;
+        position: relative;
+        transition: 0.2s;
+      }
+      .product:hover {
+        box-shadow: 0 12px 25px #0002;
+        transform: translateY(-3px);
+      }
+      .product img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+      .discount {
+        position: absolute;
+        top: 23px;
+        left: 23px;
+        background: #d9534f;
+        color: #fff;
+        padding: 5px 9px;
+        border-radius: 8px;
+        font-size: 0.75rem;
+      }
+      .product button {
+        border: 0;
+        background: #244c3d;
+        color: white;
+        padding: 9px 14px;
+        border-radius: 20px;
+      }
+      .dash {
+        display: grid;
+        grid-template-columns: 190px 1fr;
+        min-height: 330px;
+        border: 1px solid #e5e8e6;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .sidebar {
+        background: #1b302c;
+        color: white;
+        padding: 20px;
+      }
+      .sidebar a {
+        display: block;
+        color: #d1ded9;
+        text-decoration: none;
+        padding: 10px 0;
+      }
+      .dash-main {
+        padding: 24px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .stat {
+        padding: 16px;
+        background: #f0f5f1;
+        border-radius: 12px;
+      }
+      .stat strong {
+        display: block;
+        font-size: 1.5rem;
+      }
+      .activity {
+        margin-top: 18px;
+        padding: 16px;
+        border: 1px solid #e7ebe8;
+        border-radius: 12px;
+      }
+      .movie-hero {
+        padding: 42px;
+        border-radius: 15px;
+        color: white;
+        background:
+          linear-gradient(90deg, #15111dee, #15111d22),
+          url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1300&q=80")
+            center/cover;
+      }
+      .movie-hero h3 {
+        font:
+          700 2.5rem "Playfair Display",
+          serif;
+      }
+      .movie-list {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-top: 16px;
+      }
+      .movie {
+        height: 160px;
+        border-radius: 12px;
+        display: flex;
+        align-items: end;
+        padding: 12px;
+        color: white;
+        font-weight: 700;
+        background:
+          linear-gradient(0deg, #000b, transparent),
+          url("https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=500&q=80")
+            center/cover;
+      }
+      .timeline {
+        max-width: 700px;
+        margin: 0 auto;
+        position: relative;
+      }
+      .timeline:before {
+        content: "";
+        position: absolute;
+        left: 18px;
+        top: 8px;
+        bottom: 0;
+        width: 3px;
+        background: #d8e5db;
+      }
+      .milestone {
+        position: relative;
+        margin: 0 0 22px 54px;
+        padding: 16px;
+        border: 1px solid #e3e8e4;
+        border-radius: 12px;
+        animation: rise 0.6s both;
+      }
+      .milestone:before {
+        content: "";
+        position: absolute;
+        left: -45px;
+        top: 20px;
+        width: 17px;
+        height: 17px;
+        background: #43856b;
+        border: 4px solid #dcebe0;
+        border-radius: 50%;
+      }
+      .milestone:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .milestone:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .saas-hero {
+        text-align: center;
+        padding: 38px 20px;
+        background: linear-gradient(135deg, #eaf3ef, #f8f4e9);
+        border-radius: 16px;
+      }
+      .saas-hero h3 {
+        font:
+          700 clamp(2rem, 4vw, 3.5rem) "Playfair Display",
+          serif;
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin: 18px 0;
+      }
+      .feature {
+        padding: 17px;
+        border: 1px solid #e4eae5;
+        border-radius: 12px;
+      }
+      .quote {
+        background: #f5f4ee;
+        padding: 18px;
+        border-radius: 12px;
+        font-style: italic;
+      }
+      .faq {
+        padding: 12px;
+        border-bottom: 1px solid #e5e8e5;
+      }
+      .demo-footer {
+        text-align: center;
+        color: #68756d;
+        padding: 20px;
+      }
+      .demo a:focus,
+      button:focus,
+      input:focus {
+        outline: 3px solid #d7ad68;
+        outline-offset: 2px;
+      }
+      @media (max-width: 700px) {
+        .demo {
+          margin: 16px;
+          padding: 20px;
+        }
+        .plans,
+        .products,
+        .features {
+          grid-template-columns: 1fr;
+        }
+        .plan.featured {
+          transform: none;
+        }
+        .gallery {
+          grid-template-columns: repeat(2, 1fr);
+          grid-auto-rows: 130px;
+        }
+        .auth {
+          grid-template-columns: 1fr;
+        }
+        .auth-side {
+          display: none;
+        }
+        .dash {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          display: flex;
+          gap: 15px;
+          overflow: auto;
+        }
+        .sidebar a {
+          white-space: nowrap;
+        }
+        .stats {
+          grid-template-columns: 1fr;
+        }
+        .movie-list {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .restaurant nav {
+          align-items: flex-start;
+          gap: 8px;
+          flex-direction: column;
+        }
+        .restaurant nav a {
+          margin: 0 8px 0 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">HTML &amp; CSS assignment · stylesheet practice</p>
+      <h1>10 CSS Practice Tasks</h1>
+      <p>
+        Each section demonstrates a different layout, component, or interaction
+        pattern.
+      </p>
+      <nav class="task-nav">
+        <a href="#css1">1 Profile</a><a href="#css2">2 Restaurant</a
+        ><a href="#css3">3 Pricing</a><a href="#css4">4 Gallery</a
+        ><a href="#css5">5 Login</a><a href="#css6">6 Products</a
+        ><a href="#css7">7 Dashboard</a><a href="#css8">8 Movies</a
+        ><a href="#css9">9 Timeline</a><a href="#css10">10 SaaS</a>
+      </nav>
+    </header>
+    <main>
+      <section id="css1" class="demo">
+        <h2>1. Personal Digital Identity Card</h2>
+        <p class="hint">
+          Circular portrait, social links, description, hover lift and shadow.
+        </p>
+        <article class="profile">
+          <img
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80"
+            alt="Portrait of Maya"
+          />
+          <p class="eyebrow">Hello, I'm</p>
+          <h3 class="serif">Maya Patel</h3>
+          <p>
+            UI design student who loves turning thoughtful ideas into friendly
+            digital experiences.
+          </p>
+          <div class="social">
+            <a href="#">LinkedIn</a><a href="#">GitHub</a
+            ><a href="#">Portfolio</a>
+          </div>
+        </article>
+      </section>
+      <section id="css2" class="demo restaurant">
+        <nav>
+          <strong class="serif">Olive &amp; Thyme</strong>
+          <div>
+            <a href="#">Menu</a><a href="#">Our story</a><a href="#">Contact</a>
+          </div>
+        </nav>
+        <div class="hero">
+          <p class="eyebrow">Seasonal · Local · Lovingly made</p>
+          <h3>A table worth<br />gathering around.</h3>
+          <p>
+            Fresh flavours, warm company, and a little something for everyone.
+          </p>
+          <a class="button" href="#">See our menu</a>
+        </div>
+        <div class="food-types">
+          <span>Garden bowls</span><span>Handmade pasta</span
+          ><span>Wood-fired plates</span>
+        </div>
+        <div class="offer">
+          <strong>Weeknight special</strong> · Any pasta + a house lemonade for
+          ₹499
+        </div>
+      </section>
+      <section id="css3" class="demo">
+        <h2>3. Creative Pricing Plans</h2>
+        <p class="hint">
+          Three contrasting price cards with shadows, borders, buttons, and
+          hover effects.
+        </p>
+        <div class="plans">
+          <article class="plan">
+            <span class="pill">STARTER</span>
+            <h3>Basic</h3>
+            <p class="price">₹0 <small>/mo</small></p>
+            <ul>
+              <li>3 projects</li>
+              <li>Community support</li>
+              <li>Core templates</li>
+            </ul>
+            <a class="button" href="#">Get started</a>
+          </article>
+          <article class="plan featured">
+            <span class="pill">MOST POPULAR</span>
+            <h3>Pro</h3>
+            <p class="price">₹499 <small>/mo</small></p>
+            <ul>
+              <li>Unlimited projects</li>
+              <li>Priority support</li>
+              <li>All templates</li>
+            </ul>
+            <a class="button" href="#">Choose Pro</a>
+          </article>
+          <article class="plan">
+            <span class="pill">FOR TEAMS</span>
+            <h3>Premium</h3>
+            <p class="price">₹999 <small>/mo</small></p>
+            <ul>
+              <li>Everything in Pro</li>
+              <li>Team workspaces</li>
+              <li>Custom reports</li>
+            </ul>
+            <a class="button" href="#">Choose Premium</a>
+          </article>
+        </div>
+      </section>
+      <section id="css4" class="demo">
+        <h2>4. Travel Destination Gallery</h2>
+        <p class="hint">
+          Responsive CSS Grid, image overlays, transitions, and hover zoom.
+        </p>
+        <div class="gallery">
+          <div class="photo" data-place="Amalfi Coast">
+            <img
+              src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=80"
+              alt="Colourful Italian coast"
+            />
+          </div>
+          <div class="photo" data-place="Kyoto">
+            <img
+              src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80"
+              alt="Kyoto street"
+            />
+          </div>
+          <div class="photo" data-place="Banff">
+            <img
+              src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=80"
+              alt="Mountain lake"
+            />
+          </div>
+          <div class="photo" data-place="Bali">
+            <img
+              src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80"
+              alt="Bali temple"
+            />
+          </div>
+          <div class="photo" data-place="Jaipur">
+            <img
+              src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=600&q=80"
+              alt="Jaipur palace"
+            />
+          </div>
+        </div>
+      </section>
+      <section id="css5" class="demo">
+        <h2>5. Modern Login &amp; Signup UI</h2>
+        <p class="hint">
+          Styled input fields, focus rings, validation cues, and gradient panel.
+        </p>
+        <div class="auth">
+          <div class="auth-side">
+            <span class="eyebrow">Welcome back</span>
+            <h3 class="serif">Your next idea starts here.</h3>
+            <p>Sign in to keep making progress.</p>
+          </div>
+          <form class="auth-form">
+            <h3>Sign in</h3>
+            <label
+              >Email address<input
+                type="email"
+                placeholder="you@example.com"
+                required /></label
+            ><label
+              >Password<input
+                type="password"
+                placeholder="At least 8 characters"
+                minlength="8"
+                required /></label
+            ><label
+              ><input type="checkbox" style="width: auto; margin-right: 6px" />
+              Remember me</label
+            ><button class="button" type="submit">Log in</button>
+            <p class="hint" style="margin-top: 14px">
+              New here? <a href="#">Create an account</a>
+            </p>
+          </form>
+        </div>
+      </section>
+      <section id="css6" class="demo">
+        <h2>6. Product Showcase Page</h2>
+        <p class="hint">
+          Product cards, discount badges, pricing, buttons, and hover animation.
+        </p>
+        <div class="products">
+          <article class="product">
+            <span class="discount">−20%</span
+            ><img
+              src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80"
+              alt="Wireless headphones"
+            />
+            <h3>Studio headphones</h3>
+            <p>Immersive sound, all-day comfort.</p>
+            <strong>₹3,999</strong> <del>₹4,999</del>
+            <p><button>Add to bag</button></p>
+          </article>
+          <article class="product">
+            <span class="discount">−15%</span
+            ><img
+              src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80"
+              alt="Minimal wristwatch"
+            />
+            <h3>Everyday watch</h3>
+            <p>Simple lines, reliable movement.</p>
+            <strong>₹5,099</strong> <del>₹5,999</del>
+            <p><button>Add to bag</button></p>
+          </article>
+          <article class="product">
+            <span class="discount">NEW</span
+            ><img
+              src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=500&q=80"
+              alt="Compact camera"
+            />
+            <h3>Mini instant camera</h3>
+            <p>Make a little memory tangible.</p>
+            <strong>₹6,499</strong>
+            <p><button>Add to bag</button></p>
+          </article>
+        </div>
+      </section>
+      <section id="css7" class="demo">
+        <h2>7. Creative Admin Dashboard UI</h2>
+        <p class="hint">
+          Sidebar, navigation, Flexbox-aligned statistics, activity, and
+          responsive layout.
+        </p>
+        <div class="dash">
+          <aside class="sidebar">
+            <strong>Studio admin</strong><a href="#">Overview</a
+            ><a href="#">Projects</a><a href="#">Messages</a
+            ><a href="#">Settings</a>
+          </aside>
+          <div class="dash-main">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                gap: 10px;
+                flex-wrap: wrap;
+              "
+            >
+              <h3>Good morning, Maya</h3>
+              <span>Friday, 20 November</span>
+            </div>
+            <div class="stats">
+              <div class="stat">Active projects<strong>08</strong></div>
+              <div class="stat">Tasks completed<strong>34</strong></div>
+              <div class="stat">Team members<strong>12</strong></div>
+            </div>
+            <div class="activity">
+              <strong>Recent activity</strong>
+              <p>✓ Brand refresh moved to review</p>
+              <p>＋ Priya joined the mobile app project</p>
+              <p>◷ Weekly planning begins at 2:00 pm</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="css8" class="demo">
+        <h2>8. Movie Streaming Homepage</h2>
+        <p class="hint">
+          Featured banner, movie cards, overlay text, and responsive grids.
+        </p>
+        <div class="movie-hero">
+          <span class="pill">FEATURED FILM</span>
+          <h3>Beyond the Stars</h3>
+          <p>
+            A crew sets off into the unknown and finds a reason to come home.
+          </p>
+          <a class="button" href="#">▶ Watch trailer</a>
+        </div>
+        <h3 class="serif">Popular this week</h3>
+        <div class="movie-list">
+          <div class="movie">The Last Light</div>
+          <div class="movie">Wild Earth</div>
+          <div class="movie">Parallel</div>
+          <div class="movie">Blue Hour</div>
+        </div>
+      </section>
+      <section id="css9" class="demo">
+        <h2>9. Animated Timeline &amp; Progress Tracker</h2>
+        <p class="hint">
+          Vertical milestones, progress line, indicators, CSS animation, and
+          transitions.
+        </p>
+        <div class="timeline">
+          <article class="milestone">
+            <span class="eyebrow">Completed · 100%</span>
+            <h3>Research &amp; discovery</h3>
+            <p>Interviews, goals, and project scope are ready.</p>
+          </article>
+          <article class="milestone">
+            <span class="eyebrow">In progress · 65%</span>
+            <h3>Design the experience</h3>
+            <p>Wireframes are approved; visual design is underway.</p>
+            <progress value="65" max="100">65%</progress>
+          </article>
+          <article class="milestone">
+            <span class="eyebrow">Up next</span>
+            <h3>Build &amp; launch</h3>
+            <p>Development and final quality review.</p>
+          </article>
+        </div>
+      </section>
+      <section id="css10" class="demo">
+        <h2>10. Responsive SaaS Landing Page</h2>
+        <p class="hint">
+          Navigation, hero, features, testimonial, pricing callout, FAQ, and
+          footer.
+        </p>
+        <nav
+          style="
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 12px 0;
+          "
+        >
+          <strong>Flowwise</strong
+          ><span
+            ><a href="#features">Features</a> ·
+            <a href="#saas-price">Pricing</a> ·
+            <a href="#saas-faq">FAQ</a></span
+          ><a class="button" href="#saas-price">Try it free</a>
+        </nav>
+        <div class="saas-hero">
+          <span class="eyebrow">Work with a little more flow</span>
+          <h3>Make space for your best work.</h3>
+          <p>
+            Plan projects, bring your team together, and keep the important
+            things moving.
+          </p>
+          <a class="button" href="#saas-price">Start your free trial</a>
+        </div>
+        <div id="features" class="features">
+          <article class="feature">
+            <h3>One clear view</h3>
+            <p>See your work, priorities, and next steps together.</p>
+          </article>
+          <article class="feature">
+            <h3>Made for teams</h3>
+            <p>Keep conversations and decisions close to the work.</p>
+          </article>
+          <article class="feature">
+            <h3>Progress you can see</h3>
+            <p>Simple reports make the next move easier.</p>
+          </article>
+        </div>
+        <blockquote class="quote">
+          “Our team finally has one calm place to see what matters and what
+          comes next.”<br /><strong>— A happy project lead</strong>
+        </blockquote>
+        <p id="saas-price" style="text-align: center; padding: 12px">
+          <strong>Simple plan · ₹399 per member / month</strong>
+          <a class="button" href="#">Choose plan</a>
+        </p>
+        <div id="saas-faq" class="faq">
+          <strong>Can I try it first?</strong>
+          <p>Yes, start with a 14-day free trial. No card required.</p>
+        </div>
+        <footer class="demo-footer">
+          Flowwise · Made for focused teams · © 2025
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
