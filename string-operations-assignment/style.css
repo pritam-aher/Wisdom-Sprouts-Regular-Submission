@@ -1,0 +1,12 @@
+:root { color-scheme: light; }
+body { background: #f3f5f7; color: #20252b; }
+header, .result-panel { background: #212529; }
+header h1 { font-weight: 650; }
+.workspace { max-width: 900px; }
+textarea { resize: vertical; min-height: 110px; }
+.result-panel { color: #fff; border-radius: 1rem; padding: 1.25rem; }
+.result-output { min-height: 54px; border-radius: .65rem; background: #fff; color: #20252b; padding: .9rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.operation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .65rem; }
+.operation-grid .btn { min-height: 48px; }
+.operation-grid .btn:hover, .operation-grid .btn:focus-visible { background: #212529; color: #fff; }
+@media (max-width: 575.98px) { .operation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; } .operation-grid .btn { font-size: .875rem; padding: .55rem .4rem; } }
