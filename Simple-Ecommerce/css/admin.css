@@ -1,0 +1,1 @@
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.admin-row{padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.admin-row button{padding:6px 10px;font-size:13px}#product-form{max-width:620px}.order{padding:14px 0;border-bottom:1px solid var(--line)}

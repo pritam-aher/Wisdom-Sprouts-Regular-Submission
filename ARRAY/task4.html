@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Even and Odd Number Filter</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="task4.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>4. Filter Even and Odd Numbers</h1>
+    <form id="numberForm">
+      <label for="numberInput">Whole number</label>
+      <input id="numberInput" type="number" step="1" required>
+      <button type="submit">Add Number</button>
+    </form>
+    <div class="controls">
+      <button id="showEven" type="button">Show Even</button>
+      <button id="showOdd" type="button">Show Odd</button>
+      <button id="clearNumbers" type="button" class="danger">Clear</button>
+    </div>
+    <section class="panel">
+      <h2>Original Array</h2>
+      <div id="originalNumbers">Empty</div>
+    </section>
+    <div class="grid" aria-live="polite">
+      <section class="panel even">
+        <h2>Even Numbers</h2>
+        <div id="evenNumbers">Empty</div>
+      </section>
+      <section class="panel odd">
+        <h2>Odd Numbers</h2>
+        <div id="oddNumbers">Empty</div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

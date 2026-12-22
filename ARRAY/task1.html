@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-Do List Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="task1.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>1. To-Do List Manager</h1>
+    <form id="taskForm">
+      <label for="taskInput">Task</label>
+      <input id="taskInput" placeholder="Enter a task" required>
+      <button type="submit">Add Task</button>
+      <button type="button" id="clearTasks" class="danger">Clear All</button>
+    </form>
+    <ul id="taskList" aria-live="polite"></ul>
+  </main>
+</body>
+</html>

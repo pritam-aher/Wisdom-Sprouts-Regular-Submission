@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Marks Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="task2.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>2. Student Marks Calculator</h1>
+    <form id="marksForm">
+      <label for="markInput">Mark (0–100)</label>
+      <input id="markInput" type="number" min="0" max="100" step="any" required>
+      <button type="submit">Add Marks</button>
+    </form>
+    <div class="controls">
+      <button id="calculate" type="button">Calculate</button>
+      <button id="resetMarks" type="button" class="danger">Reset</button>
+    </div>
+    <p id="marksList">Marks: None</p>
+    <section class="panel" id="results" aria-live="polite">Add marks and click Calculate.</section>
+  </main>
+</body>
+</html>
